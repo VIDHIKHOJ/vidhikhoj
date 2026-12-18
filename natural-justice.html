@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Natural Justice | Vidhikhoj</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  margin: 0;
+  padding: 20px;
+}
+h1 {
+  color: #102b50;
+  text-align: center;
+}
+#searchBox {
+  width: 100%;
+  padding: 13px;
+  margin: 15px 0;
+  box-sizing: border-box;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+.case-card {
+  background: white;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #ddd;
+}
+.case-card h2 {
+  color: #163e70;
+}
+a {
+  color: #075ac8;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Natural Justice</h1>
+<h3>Supreme Court Leading Judgments</h3>
+
+<input id="searchBox"
+placeholder="Search Case Name, Citation or Date">
+
+<div id="caseList"></div>
+
+<script>
+const cases = [
+{
+id: "binapani-dei",
+name: "State of Orissa v. Dr. (Miss) Binapani Dei",
+date: "16 April 1967",
+citation: "AIR 1967 SC 1269"
+}
+];
+
+function showCases(search = "") {
+const list = document.getElementById("caseList");
+
+const filtered = cases.filter(c =>
+(c.name + c.date + c.citation)
+.toLowerCase().includes(search.toLowerCase())
+);
+
+list.innerHTML = filtered.map(c => `
+<div class="case-card">
+<h2>${c.name}</h2>
+<p><b>Judgment Date:</b> ${c.date}</p>
+<p><b>Citation:</b> ${c.citation}</p>
+<a href="case-details.html?id=${c.id}">
+Read Full Case
+</a>
+</div>
+`).join("");
+}
+
+document.getElementById("searchBox")
+.addEventListener("input", e => showCases(e.target.value));
+
+showCases();
+</script>
+
+</body>
+</html>
