@@ -1,364 +1,306 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<title>Natural Justice Judgments | VIDHIKHOJ</title>
 
-    <title>VIDHIKHOJ | Legal Research & Knowledge</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #172033;
-        }
-
-        header {
-            background: #0b2342;
-            color: white;
-            text-align: center;
-            padding: 45px 20px;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 42px;
-        }
-
-        header p {
-            margin-top: 10px;
-            font-size: 18px;
-            color: #d9e2f0;
-        }
-
-        nav {
-            background: #102d50;
-            text-align: center;
-            padding: 16px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 12px;
-            font-size: 16px;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 55px 20px 35px;
-        }
-
-        .hero h2 {
-            font-size: 34px;
-            margin-bottom: 10px;
-        }
-
-        .hero p {
-            color: #667085;
-            font-size: 18px;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: auto;
-            padding: 20px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 34px;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: #667085;
-            font-size: 18px;
-            margin-bottom: 35px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            display: block;
-            background: white;
-            padding: 30px;
-            border-radius: 14px;
-            border-left: 7px solid #d99b24;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-
-            text-decoration: none;
-            color: inherit;
-
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-4px);
-        }
-
-        .card h3 {
-            margin-top: 0;
-            font-size: 25px;
-            color: #0b2342;
-        }
-
-        .card p {
-            color: #667085;
-            font-size: 17px;
-            line-height: 1.5;
-        }
-
-        .open-text {
-            display: inline-block;
-            margin-top: 10px;
-            color: #0b2342;
-            font-weight: bold;
-        }
-
-        footer {
-            margin-top: 60px;
-            background: #0b2342;
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-        }
-
-        footer p {
-            margin: 8px;
-        }
-
-    </style>
-
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#102a43;color:white;padding:30px 15px;text-align:center}
+header h1{color:#facc15;margin-bottom:10px}
+.container{max-width:1150px;margin:25px auto;padding:15px}
+.search{width:100%;padding:15px;border:1px solid #cbd5e1;border-radius:10px;font-size:17px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 4px 12px #0001}
+.card h3{color:#1d4ed8;margin-top:0}
+.card p{line-height:1.5;font-size:14px}
+.tag{background:#e0e7ff;color:#3730a3;padding:5px 8px;border-radius:5px;font-size:12px}
+.btn{display:inline-block;padding:10px;border-radius:7px;text-decoration:none;font-size:13px;font-weight:bold;margin:5px 2px}
+.original{background:#dbeafe;color:#1d4ed8}
+.pdf{background:#dcfce7;color:#166534}
+footer{background:#102a43;color:white;text-align:center;padding:20px}
+</style>
 </head>
-
 
 <body>
 
-
 <header>
-
-    <h1>VIDHIKHOJ</h1>
-
-    <p>
-        Search • Research • Understand the Law
-    </p>
-
+<h1>VIDHIKHOJ</h1>
+<h2>Natural Justice: 24 Supreme Court Leading Judgments</h2>
+<p>Legal Research | Original Judgments | Case Law Library</p>
 </header>
-
-
-<nav>
-
-    <a href="index.html">
-        Home
-    </a>
-
-    <a href="judgments.html">
-        Supreme Court Judgments
-    </a>
-
-</nav>
-
-
-<section class="hero">
-
-    <h2>
-        Legal Research Made Simple
-    </h2>
-
-    <p>
-        Explore judgments, legal research and
-        law-student friendly resources.
-    </p>
-
-</section>
-
 
 <div class="container">
 
-    <h2 class="section-title">
-        Legal Articles
-    </h2>
+<h2>Search Natural Justice Judgments</h2>
 
-    <p class="section-subtitle">
-        Read legal research, explanations and
-        law-student friendly articles.
-    </p>
+<input id="search" class="search"
+placeholder="Search case name, citation or legal principle..."
+oninput="showCases()">
 
+<p id="count"></p>
 
-    <h2 class="section-title">
-        Latest Legal Research
-    </h2>
-
-    <p class="section-subtitle">
-        Important cases and legal developments
-    </p>
-
-
-    <div class="cards">
-
-
-        <!-- Supreme Court Judgments -->
-
-        <a class="card"
-           href="judgments.html">
-
-            <h3>
-                Supreme Court Judgments
-            </h3>
-
-            <p>
-                Important Supreme Court judgments,
-                case laws and legal research.
-            </p>
-
-            <span class="open-text">
-                Open Judgments →
-            </span>
-
-        </a>
-
-
-        <!-- Landmark Cases -->
-
-        <a class="card"
-           href="judgments.html">
-
-            <h3>
-                Landmark Cases
-            </h3>
-
-            <p>
-                Landmark Supreme Court decisions
-                and simplified case notes.
-            </p>
-
-            <span class="open-text">
-                Explore Cases →
-            </span>
-
-        </a>
-
-
-        <!-- Legal Articles -->
-
-        <a class="card"
-           href="#">
-
-            <h3>
-                Legal Articles
-            </h3>
-
-            <p>
-                Legal concepts, case analysis and
-                law-student friendly explanations.
-            </p>
-
-            <span class="open-text">
-                Coming Soon
-            </span>
-
-        </a>
-
-
-    </div>
+<div class="grid" id="cases"></div>
 
 </div>
 
-<!-- SUPREME COURT JUDGMENT LIBRARY -->
-
-<section class="container">
-
-    <h2 class="section-title">
-        Supreme Court Judgments
-    </h2>
-
-    <p class="section-subtitle">
-        Read and Download Supreme Court Judgments
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-
-            <h3>Supreme Court Official Website</h3>
-
-            <p>Search Supreme Court Judgments Online</p>
-
-            <a href="https://www.sci.gov.in/"
-               target="_blank">
-                Open Official Website →
-            </a>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Official Judgment Search</h3>
-
-            <p>Search and Read Supreme Court Decisions</p>
-
-            <a href="https://judgments.ecourts.gov.in/pdfsearch/index.php"
-               target="_blank">
-                Search Judgments →
-            </a>
-
-        </div>
-
-        <div class="card">
-
-            <h3>Judgment PDF Library</h3>
-
-            <p>Read and Download Judgment PDFs</p>
-
-            <a href="judgments/"
-               target="_blank">
-                Open PDF Library →
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-    
-
 <footer>
-
-    <p>
-        <strong>VIDHIKHOJ</strong>
-    </p>
-
-    <p>
-        Search • Research • Understand the Law
-    </p>
-
-    <p>
-        © 2026 VIDHIKHOJ
-    </p>
-
+<p>© VIDHIKHOJ | Legal Research Library</p>
 </footer>
 
+<script>
+
+const judgments = [
+
+{
+name:"State of Orissa v. Dr. (Miss) Binapani Dei",
+year:"1967",
+citation:"AIR 1967 SC 1269",
+principle:"Fair Hearing and Natural Justice",
+slug:"binapani-dei"
+},
+
+{
+name:"A.K. Kraipak v. Union of India",
+year:"1969",
+citation:"AIR 1970 SC 150",
+principle:"Rule Against Bias",
+slug:"ak-kraipak"
+},
+
+{
+name:"Board of High School and Intermediate Education v. Kumari Chitra Srivastava",
+year:"1970",
+citation:"AIR 1970 SC 1039",
+principle:"Natural Justice and Examination Decisions",
+slug:"chitra-srivastava"
+},
+
+{
+name:"State of Punjab v. Bhagat Ram",
+year:"1974",
+citation:"(1974) 4 SCC 543",
+principle:"Fair Opportunity in Disciplinary Proceedings",
+slug:"bhagat-ram"
+},
+
+{
+name:"Mohinder Singh Gill v. Chief Election Commissioner",
+year:"1978",
+citation:"(1978) 1 SCC 405",
+principle:"Fairness and Validity of Administrative Orders",
+slug:"mohinder-singh-gill"
+},
+
+{
+name:"Maneka Gandhi v. Union of India",
+year:"1978",
+citation:"(1978) 1 SCC 248",
+principle:"Fair, Just and Reasonable Procedure",
+slug:"maneka-gandhi"
+},
+
+{
+name:"S.L. Kapoor v. Jagmohan",
+year:"1980",
+citation:"(1980) 4 SCC 379",
+principle:"Audi Alteram Partem and Hearing",
+slug:"sl-kapoor"
+},
+
+{
+name:"Swadeshi Cotton Mills v. Union of India",
+year:"1981",
+citation:"(1981) 1 SCC 664",
+principle:"Pre-decisional Hearing",
+slug:"swadeshi-cotton-mills"
+},
+
+{
+name:"A.K. Roy v. Union of India",
+year:"1982",
+citation:"(1982) 1 SCC 271",
+principle:"Procedural Safeguards and Fairness",
+slug:"ak-roy"
+},
+
+{
+name:"Olga Tellis v. Bombay Municipal Corporation",
+year:"1985",
+citation:"(1985) 3 SCC 545",
+principle:"Right to Livelihood and Fair Hearing",
+slug:"olga-tellis"
+},
+
+{
+name:"Union of India v. Tulsiram Patel",
+year:"1985",
+citation:"(1985) 3 SCC 398",
+principle:"Exceptions to Natural Justice",
+slug:"tulsiram-patel"
+},
+
+{
+name:"K.I. Shephard v. Union of India",
+year:"1987",
+citation:"(1987) 4 SCC 431",
+principle:"Post-decisional Hearing",
+slug:"ki-shephard"
+},
+
+{
+name:"H.L. Trehan v. Union of India",
+year:"1989",
+citation:"(1989) 1 SCC 764",
+principle:"Opportunity of Hearing",
+slug:"hl-trehan"
+},
+
+{
+name:"D.K. Yadav v. J.M.A. Industries Ltd.",
+year:"1993",
+citation:"(1993) 3 SCC 259",
+principle:"Fair Procedure in Termination of Employment",
+slug:"dk-yadav"
+},
+
+{
+name:"Managing Director, ECIL v. B. Karunakar",
+year:"1993",
+citation:"(1993) 4 SCC 727",
+principle:"Inquiry Report and Fair Hearing",
+slug:"ec il-karunakar"
+},
+
+{
+name:"Union of India v. W.N. Chadha",
+year:"1993",
+citation:"1993 Supp (4) SCC 260",
+principle:"Natural Justice and Investigation",
+slug:"wn-chadha"
+},
+
+{
+name:"State Bank of Patiala v. S.K. Sharma",
+year:"1996",
+citation:"(1996) 3 SCC 364",
+principle:"Natural Justice and Prejudice Test",
+slug:"sk-sharma"
+},
+
+{
+name:"Canara Bank v. Debasis Das",
+year:"2003",
+citation:"(2003) 4 SCC 557",
+principle:"Notice and Opportunity of Hearing",
+slug:"debasis-das"
+},
+
+{
+name:"Automotive Tyre Manufacturers Association v. Designated Authority",
+year:"2011",
+citation:"(2011) 2 SCC 258",
+principle:"Fair Hearing in Quasi-Judicial Proceedings",
+slug:"automotive-tyre"
+},
+
+{
+name:"Dharampal Satyapal Ltd. v. Deputy Commissioner",
+year:"2015",
+citation:"(2015) 8 SCC 519",
+principle:"Natural Justice and Prejudice",
+slug:"dharampal-satyapal"
+},
+
+{
+name:"State of U.P. v. Sudhir Kumar Singh",
+year:"2020",
+citation:"(2021) 1 SCC 474",
+principle:"Violation of Natural Justice and Prejudice",
+slug:"sudhir-kumar-singh"
+},
+
+{
+name:"Prabha Tyagi v. Kamlesh Devi",
+year:"2022",
+citation:"2022",
+principle:"Fair Hearing and Domestic Violence Proceedings",
+slug:"prabha-tyagi"
+},
+
+{
+name:"T. Takano v. Securities and Exchange Board of India",
+year:"2022",
+citation:"(2022) 8 SCC 162",
+principle:"Disclosure of Material and Fair Hearing",
+slug:"t-takano"
+},
+
+{
+name:"State of U.P. v. Sudhir Kumar Singh",
+year:"2020",
+citation:"(2021) 1 SCC 474",
+principle:"Natural Justice and Procedural Fairness",
+slug:"sudhir-kumar-singh-2"
+}
+
+];
+
+function showCases(){
+
+let search=document.getElementById("search").value.toLowerCase();
+
+let filtered=judgments.filter(j=>
+(j.name+" "+j.year+" "+j.citation+" "+j.principle)
+.toLowerCase().includes(search)
+);
+
+document.getElementById("count").innerText=
+"Showing "+filtered.length+" of 24 judgments";
+
+document.getElementById("cases").innerHTML=
+filtered.map(j=>`
+
+<div class="card">
+
+<h3>${j.name}</h3>
+
+<p><b>Judgment Year:</b> ${j.year}</p>
+
+<p><b>Citation:</b> ${j.citation}</p>
+
+<span class="tag">${j.principle}</span>
+
+<p>
+<b>Research Topic:</b> Natural Justice,
+Fair Hearing, Administrative Law.
+</p>
+
+<a class="btn original"
+href="https://indiankanoon.org/search/?formInput=${encodeURIComponent(j.name)}"
+target="_blank" rel="noopener">
+Original Judgment
+</a>
+
+<a class="btn pdf"
+href="judgments/natural-justice/${j.slug}.pdf"
+target="_blank" rel="noopener">
+Vidhikhoj Research PDF
+</a>
+
+</div>
+
+`).join("");
+
+}
+
+showCases();
+
+</script>
 
 </body>
-
 </html>
